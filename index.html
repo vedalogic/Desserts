@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Session 25</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    </head>
+    <body onload="generateCards()">
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Sweet Treats</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Menu</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Cart</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Checkout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="card text-bg-dark">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-rY-yhjUvM9dexUo43J_fogerha8XJGN-tw&s" class="card-img" alt="White Cake">
+  <div class="card-img-overlay text-center my-5 text-dark">
+    <h1 class="">Welcome to Sweet Treats</h1>
+    <p class="card-text lead">Your destination for desserts and bervages</p>
+  </div>
+</div>
+
+
+<!-- Product Cards will come here -->
+<div class="container my-5" id="menu">
+    <div class="row" id="itemsContainer">
+        <!-- This will be made using JS -->
+    </div>
+</div>
+<footer class="bg-dark text-white p-3">
+    <div class="container text-center">
+        <h2> Our Products</h2>
+
+        <div id="carouselExample" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://assets.dmagstatic.com/wp-content/uploads/2014/02/Tart-Bakery-Thomas-Garza-Photography-117-L.jpg" class="d-block w-100" alt="Macroons">
+    </div>
+    <div class="carousel-item">
+      <img src="https://d1w7312wesee68.cloudfront.net/Tjf0WyO7xxQcnIQYzWjYfgK50VLk0ZpoMcMcyfFU4_o/ext:webp/quality:85/plain/s3://toast-sites-resources-prod/restaurantImages/7b738ba6-e359-4e18-8146-8bd915e8040e/baklova_9.jpg" class="d-block w-100" alt="Bakery Sweets">
+    </div>
+    <div class="carousel-item">
+      <img src="https://storage.googleapis.com/onmilwaukee-article-images/variants/lojc00varj1ys3aoico2m7tub23z/ff35c9310a7d5016e76853b0df7d033449d793b6f6dc2e4a0b4bc844add6c385" class="d-block w-100" alt="cupcakes">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+    </div>
+</footer>
+
+<script>
+let items = [
+        {
+            name: "Ice Cream",
+            description: "Creamy and delicious ice cream in various flavors.",
+            price: 5.99,
+            image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f"
+        },
+        {
+            name: "Cake",
+            description: "Delectable cakes for all occasions.",
+            price: 29.99,
+            image: "https://images.unsplash.com/photo-1542826438-bd32f43d626f"
+        },
+        {
+            name: "Mocktail",
+            description: "Non-alcoholic mocktails bursting with flavors.",
+            price: 3.99,
+            image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc"
+        }
+    ];
+
+    function generateCards(){
+        let container = document.getElementById("itemsContainer");
+        container.innerHTML = ""
+
+        for(let i = 0; i < items.length;i++){
+            let card = `
+            <div class="col-md-4 mb-4">
+                <div class="card shadow">
+                    <img src="${items[i].image}" class="card-img-top" alt="">
+                    <div class="card-body">
+                      <h5>${items[i].name}</h5>
+                      <p><b>Price:$${items[i].price}</b></p>
+                    </div>
+                </div>
+            </div>
+            `;
+            container.innerHTML += card;
+        }
+    }
+
+</script>
+    </body>
+</html>
